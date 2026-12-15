@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* TibaReady design tokens — shared with the Android app (update here if Android tokens change). */
+@theme {
+  --color-primary: #174A78;
+  --color-primary-50: #EAF1F8;
+  --color-primary-100: #D3E2F0;
+  --color-primary-700: #123B60;
+  --color-secondary: #25658A;
+  --color-teal: #159A9C;
+  --color-teal-50: #E6F5F5;
+  --color-bg: #F5F7FA;
+  --color-card: #FFFFFF;
+  --color-ink: #172B3A;
+  --color-muted: #718096;
+  --color-line: #E2E8F0;
+  --color-success: #16845B;
+  --color-success-50: #E8F5EF;
+  --color-warning: #D99A24;
+  --color-warning-50: #FCF4E4;
+  --color-warning-700: #8A5E0E;
+  --color-critical: #D64545;
+  --color-critical-50: #FCEBEB;
+  --color-unknown: #8A96A3;
+  --color-unknown-50: #EEF1F4;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgb(23 43 58 / 0.04), 0 1px 3px rgb(23 43 58 / 0.06);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; font-size: 14px; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+  input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .card { @apply bg-card rounded-xl border border-line shadow-[var(--shadow-card)]; }
+  .input { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20 disabled:bg-bg disabled:text-muted; }
+  .label { @apply mb-1 block text-xs font-medium text-ink/80; }
+  .th { @apply px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-muted whitespace-nowrap; }
+  .td { @apply px-3 py-2.5 align-middle text-sm; }
+  .link { @apply text-primary hover:text-secondary hover:underline; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
