@@ -11,11 +11,11 @@ export const SERIES = {
   accepted: '#159A9C',
   completed: '#6a4ce2',
 } as const
-export const SINGLE = '#257de0'
+export const SINGLE = '#2E7A55'
 
 export const axisProps = {
-  tick: { fill: '#718096', fontSize: 11 },
-  axisLine: { stroke: '#E2E8F0' },
+  tick: { fill: '#687A72', fontSize: 11 },
+  axisLine: { stroke: '#E0E8E3' },
   tickLine: false,
 } as const
 export const gridProps = { stroke: '#EEF1F4', vertical: false } as const

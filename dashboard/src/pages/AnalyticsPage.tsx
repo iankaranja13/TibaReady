@@ -197,14 +197,14 @@ function BarCard({ title, subtitle, data, tables, horizontal }: { title: string;
             {horizontal ? (
               <BarChart data={data} layout="vertical" margin={{ top: 0, right: 24, left: 8, bottom: 0 }}>
                 <CartesianGrid {...gridProps} vertical horizontal={false} /><XAxis type="number" {...axisProps} allowDecimals={false} /><YAxis type="category" dataKey="name" {...axisProps} width={170} />
-                <Tooltip cursor={{ fill: '#F5F7FA' }} content={<ChartTooltip />} />
-                <Bar dataKey="value" name="Count" fill={SINGLE} radius={[0, 4, 4, 0]} barSize={16} label={{ position: 'right', fill: '#172B3A', fontSize: 11 }} />
+                <Tooltip cursor={{ fill: '#F4F7F5' }} content={<ChartTooltip />} />
+                <Bar dataKey="value" name="Count" fill={SINGLE} radius={[0, 4, 4, 0]} barSize={16} label={{ position: 'right', fill: '#17302A', fontSize: 11 }} />
               </BarChart>
             ) : (
               <BarChart data={data} margin={{ top: 16, right: 8, left: -18, bottom: 0 }}>
                 <CartesianGrid {...gridProps} /><XAxis dataKey="name" {...axisProps} interval={0} /><YAxis {...axisProps} allowDecimals={false} />
-                <Tooltip cursor={{ fill: '#F5F7FA' }} content={<ChartTooltip />} />
-                <Bar dataKey="value" name="Count" fill={SINGLE} radius={[4, 4, 0, 0]} barSize={28} label={{ position: 'top', fill: '#172B3A', fontSize: 11 }} />
+                <Tooltip cursor={{ fill: '#F4F7F5' }} content={<ChartTooltip />} />
+                <Bar dataKey="value" name="Count" fill={SINGLE} radius={[4, 4, 0, 0]} barSize={28} label={{ position: 'top', fill: '#17302A', fontSize: 11 }} />
               </BarChart>
             )}
           </ResponsiveContainer>
