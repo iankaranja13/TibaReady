@@ -2,18 +2,18 @@
 
 /* TibaReady design tokens — shared with the Android app (update here if Android tokens change). */
 @theme {
-  --color-primary: #174A78;
-  --color-primary-50: #EAF1F8;
-  --color-primary-100: #D3E2F0;
-  --color-primary-700: #123B60;
-  --color-secondary: #25658A;
+  --color-primary: #1B5E3F;
+  --color-primary-50: #EAF5EF;
+  --color-primary-100: #CFE8DA;
+  --color-primary-700: #144A31;
+  --color-secondary: #2E7A55;
   --color-teal: #159A9C;
   --color-teal-50: #E6F5F5;
-  --color-bg: #F5F7FA;
+  --color-bg: #F4F7F5;
   --color-card: #FFFFFF;
-  --color-ink: #172B3A;
-  --color-muted: #718096;
-  --color-line: #E2E8F0;
+  --color-ink: #17302A;
+  --color-muted: #687A72;
+  --color-line: #E0E8E3;
   --color-success: #16845B;
   --color-success-50: #E8F5EF;
   --color-warning: #D99A24;
