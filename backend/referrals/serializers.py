@@ -31,11 +31,12 @@ class ReferralEventSerializer(serializers.ModelSerializer):
 
 class ReferralDecisionSerializer(serializers.ModelSerializer):
     receiving_facility_name = serializers.CharField(source="receiving_facility.name", read_only=True)
+    responsible_user_name = serializers.CharField(source="responsible_user.full_name", read_only=True)
 
     class Meta:
         model = ReferralDecision
-        fields = ["id", "receiving_facility", "receiving_facility_name", "decision", "decline_reason",
-                  "reason_notes", "responsible_user", "readiness_snapshot", "created_at"]
+        fields = ["id", "referral", "receiving_facility", "receiving_facility_name", "decision", "decline_reason",
+                  "reason_notes", "responsible_user", "responsible_user_name", "readiness_snapshot", "created_at"]
         read_only_fields = fields
 
 
@@ -57,8 +58,28 @@ class ReferralListSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
     def get_is_escalated(self, obj):
+        if hasattr(obj, "has_open_escalation"):  # annotated by the list view; avoids a query per row
+            return obj.status == ReferralStatus.ESCALATED or obj.has_open_escalation
         return obj.status == ReferralStatus.ESCALATED or obj.escalations.exclude(
             status__in=["resolved", "closed"]).exists()
+
+
+class ReferralBoardSerializer(ReferralListSerializer):
+    """List payload for the county board: adds lifecycle timestamps (from recorded events/decisions) and the
+    capability codes the referral requires. Still no clinical content."""
+
+    first_response_at = serializers.DateTimeField(read_only=True, default=None)
+    accepted_at = serializers.DateTimeField(read_only=True, default=None)
+    transferred_at = serializers.DateTimeField(read_only=True, default=None)
+    arrived_at = serializers.DateTimeField(read_only=True, default=None)
+    completed_at = serializers.DateTimeField(read_only=True, default=None)
+
+    class Meta(ReferralListSerializer.Meta):
+        fields = ReferralListSerializer.Meta.fields + [
+            "required_resources", "created_by", "created_at", "first_response_at", "accepted_at",
+            "transferred_at", "arrived_at", "completed_at",
+        ]
+        read_only_fields = fields
 
 
 class ReferralDetailSerializer(ReferralListSerializer):

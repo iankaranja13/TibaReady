@@ -8,6 +8,9 @@ import { useLookups } from '@/app/lookups'
 import { ReferralStatusBadge } from '@/components/domain'
 import { Button, Card, Empty, ErrorState, Loading, PageHeader, Select, Table } from '@/components/ui'
 import { ACTIVE_STATUSES, CATEGORIES, CATEGORY_LABEL, REFERRAL_STATUS_LABEL } from '@/domain/labels'
+import { api } from '@/api'
+import { categoryOut } from '@/api/http/maps'
+import { useToast } from '@/components/Toast'
 import { downloadCsv, fmtAgo, fmtDateTime, fmtDuration } from '@/lib/format'
 
 type SortKey = 'submitted' | 'updated' | 'status' | 'response'
@@ -19,6 +22,7 @@ export function ReferralsPage() {
   const { can } = useAuth()
   const s = useSession()
   const nav = useNavigate()
+  const toast = useToast()
   const [params, setParams] = useSearchParams()
   const get = (k: string) => params.get(k) ?? ''
   const set = (k: string, v: string) => { const p = new URLSearchParams(params); if (v) p.set(k, v); else p.delete(k); setParams(p, { replace: true }) }
@@ -65,7 +69,23 @@ export function ReferralsPage() {
   const SortHead = ({ k, label }: { k: SortKey; label: string }) => (
     <th className="th"><button className="inline-flex items-center gap-1 uppercase hover:text-ink" onClick={() => setSort(x => ({ key: k, dir: x.key === k ? (x.dir === 1 ? -1 : 1) : -1 }))}>{label}<ArrowDownUp className={`size-3 ${sort.key === k ? 'text-primary' : ''}`} /></button></th>
   )
-  const exportCsv = () => downloadCsv(`tibaready-referrals-${s.county.name}-${new Date().toISOString().slice(0, 10)}.csv`, [
+  // Live backend: use the server's audited export when every active filter has a server-side equivalent.
+  const SERVER_FILTERS: Record<string, string> = { q: 'search', status: 'status', category: 'emergency_category', referring: 'referring_facility', receiving: 'receiving_facility' }
+  const serverQuery = (): Record<string, string> | null => {
+    const q: Record<string, string> = {}
+    for (const [k, v] of params.entries()) {
+      if (!v) continue
+      if (!SERVER_FILTERS[k]) return null
+      q[SERVER_FILTERS[k]] = k === 'category' ? categoryOut(v) : v
+    }
+    return q
+  }
+  const exportCsv = () => {
+    const sq = api.exportReferralsCsv ? serverQuery() : null
+    if (sq && api.exportReferralsCsv) { api.exportReferralsCsv(sq).catch((e: Error) => toast.error(e.message)); return }
+    exportLocal()
+  }
+  const exportLocal = () => downloadCsv(`tibaready-referrals-${s.county.name}-${new Date().toISOString().slice(0, 10)}.csv`, [
     ['Referral ID', 'Patient reference', 'Emergency category', 'Referring facility', 'Receiving facility', 'Submitted', 'Response time (min)', 'Status', 'Assigned coordinator', 'Last updated'],
     ...rows.map(({ r, response }) => [r.reference, r.patientRef, CATEGORY_LABEL[r.category], L.facName(r.referringFacilityId), r.receivingFacilityId ? L.facName(r.receivingFacilityId) : '', r.submittedAt, response == null ? '' : Math.round(response), REFERRAL_STATUS_LABEL[r.status], r.assignedCoordinatorId ? L.userName(r.assignedCoordinatorId) : '', r.updatedAt]),
   ])

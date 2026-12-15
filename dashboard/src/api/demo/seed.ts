@@ -399,6 +399,7 @@ export function buildSeed(nowMs = Date.now()): DemoDB {
       maternal_sepsis: ['Fever and foul-smelling lochia day 4 postpartum', 'Home delivery, retained products suspected', [['Temperature', '39.2 °C'], ['Pulse', '118 bpm'], ['Blood pressure', '100/64 mmHg']], ['IV antibiotics started', 'IV fluids']],
       ruptured_ectopic: ['Acute lower abdominal pain and collapse, 7 weeks amenorrhoea', 'G2P1', [['Blood pressure', '80/50 mmHg'], ['Pulse', '130 bpm'], ['Pregnancy test', 'Positive']], ['Two IV lines, fluids', 'Nil by mouth']],
       neonatal_emergency: ['Newborn with poor respiratory effort after birth', 'Term delivery, meconium-stained liquor', [['APGAR 5 min', '5'], ['SpO₂', '82%'], ['Birth weight', '2.9 kg']], ['Bag-mask ventilation', 'Kept warm, skin-to-skin']],
+      other: ['Maternal emergency requiring specialist review', 'Not otherwise categorised', [['Blood pressure', '110/70 mmHg'], ['Pulse', '96 bpm']], ['IV access secured']],
     }
     const [pc, hx, obs, iv] = T[cat]
     return {

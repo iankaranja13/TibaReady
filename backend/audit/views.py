@@ -11,7 +11,7 @@ class AuditLogListView(generics.ListAPIView):
 
     serializer_class = AuditLogSerializer
     permission_classes = [IsCountyAdmin]
-    filterset_fields = ["entity_type", "action", "responsible_user"]
+    filterset_fields = ["entity_type", "entity_id", "action", "responsible_user"]
     search_fields = ["entity_id", "action"]
 
     def get_queryset(self):

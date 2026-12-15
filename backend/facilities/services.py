@@ -189,13 +189,14 @@ def readiness_cell(row, county):
     """One matrix cell. Missing or stale data is UNKNOWN."""
     if row is None:
         return {"status": ReadinessStatus.UNKNOWN, "effective_status": ReadinessStatus.UNKNOWN,
-                "is_stale": False, "last_updated": None, "updated_by": None}
+                "is_stale": False, "last_updated": None, "updated_by": None, "updated_by_id": None}
     effective = effective_readiness_status(row.status, row.last_updated, county)
     return {
         "status": row.status, "effective_status": effective,
         "is_stale": effective == ReadinessStatus.UNKNOWN and row.status != ReadinessStatus.UNKNOWN,
         "last_updated": row.last_updated,
         "updated_by": row.updated_by.full_name if row.updated_by_id else None,
+        "updated_by_id": row.updated_by_id,
     }
 
 

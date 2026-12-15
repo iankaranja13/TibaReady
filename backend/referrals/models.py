@@ -23,6 +23,7 @@ class EmergencyCategory(models.TextChoices):
     PRE_ECLAMPSIA = "pre_eclampsia_eclampsia", "Pre-eclampsia / eclampsia"
     OBSTRUCTED_LABOUR = "obstructed_labour", "Obstructed labour"
     SEPSIS = "maternal_sepsis", "Maternal sepsis"
+    RUPTURED_ECTOPIC = "ruptured_ectopic", "Ruptured ectopic pregnancy"
     NEONATAL = "neonatal_emergency", "Neonatal emergency"
     OTHER = "other", "Other"
 

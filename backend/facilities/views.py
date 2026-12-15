@@ -10,10 +10,13 @@ from core.permissions import (
 )
 
 from . import services
-from .models import AdminStatus, ApplicationStatus, Facility, FacilityApplication, FacilityCapability
+from .models import (
+    AdminStatus, ApplicationStatus, Facility, FacilityApplication, FacilityCapability, FacilityReadinessHistory,
+)
 from .serializers import (
     ApplicationReviewSerializer, ApplicationSubmitSerializer, CapabilityVerifySerializer,
-    FacilityApplicationSerializer, FacilityDetailSerializer, FacilityListSerializer, FacilityReadinessSerializer,
+    FacilityApplicationSerializer, FacilityDetailSerializer, FacilityListSerializer, FacilityReadinessHistorySerializer,
+    FacilityReadinessSerializer,
     FacilityUpdateSerializer, FacilityVerificationSerializer, ReadinessUpdateSerializer,
 )
 
@@ -51,8 +54,18 @@ class FacilityListView(generics.ListAPIView):
     search_fields = ["name", "registration_code"]
     ordering_fields = ["name", "level", "created_at"]
 
+    def _full(self):
+        return self.request.query_params.get("expand") == "full"
+
     def get_queryset(self):
-        return facility_queryset(self.request.user)
+        qs = facility_queryset(self.request.user)
+        if self._full():
+            qs = qs.prefetch_related("contacts", "capabilities__verified_by", "readiness__updated_by")
+        return qs
+
+    def get_serializer_class(self):
+        # ?expand=full returns the same payload as the detail endpoint, avoiding one request per facility.
+        return FacilityDetailSerializer if self._full() else FacilityListSerializer
 
 
 class FacilityDetailView(generics.RetrieveUpdateAPIView):
@@ -144,6 +157,25 @@ class ReadinessMatrixView(APIView):
         if sub_county:
             facilities = facilities.filter(sub_county__iexact=sub_county)
         return Response({"results": services.readiness_matrix(facilities)})
+
+
+class ReadinessHistoryView(generics.ListAPIView):
+    """Append-only readiness history for the county's facilities (newest first). Filters: facility, resource, from."""
+
+    serializer_class = FacilityReadinessHistorySerializer
+    permission_classes = [IsCountyUser]
+
+    def get_queryset(self):
+        qs = scope_to_county(FacilityReadinessHistory.objects.select_related("updated_by"), self.request.user,
+                             lookup="facility__county")
+        p = self.request.query_params
+        if p.get("facility"):
+            qs = qs.filter(facility_id=p["facility"])
+        if p.get("resource"):
+            qs = qs.filter(resource=p["resource"].lower())
+        if p.get("from"):
+            qs = qs.filter(recorded_at__gte=p["from"])
+        return qs.order_by("-recorded_at")
 
 
 class FacilityReadinessUpdateView(APIView):

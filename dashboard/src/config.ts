@@ -2,7 +2,7 @@ const mode = (import.meta.env.VITE_DATA_MODE ?? 'demo') as 'demo' | 'http'
 
 export const config = {
   dataMode: mode === 'http' ? 'http' : 'demo',
-  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, ''),
+  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? (mode === 'http' ? 'http://127.0.0.1:8000/api/v1' : '')).replace(/\/$/, ''),
   pollIntervalMs: Number(import.meta.env.VITE_POLL_INTERVAL_MS ?? 15000) || 15000,
 } as const
 

@@ -130,6 +130,7 @@ export type EmergencyCategory =
   | 'maternal_sepsis'
   | 'ruptured_ectopic'
   | 'neonatal_emergency'
+  | 'other'
 
 export interface ReferralParticipation {
   canInitiate: boolean

@@ -4,9 +4,13 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 
-from core.permissions import ADMIN_ROLES, COUNTY_ROLES, FACILITY_STAFF_ROLES, IsCountyAdmin, scope_to_county
+from core.permissions import (
+    ADMIN_ROLES, COUNTY_ROLES, FACILITY_STAFF_ROLES, IsCountyAdmin, IsCountyUser, scope_to_county,
+)
 
-from .models import User
+from escalations.services import ASSIGNABLE_ROLES
+
+from .models import AccountStatus, User
 from .serializers import UserSerializer
 
 
@@ -52,11 +56,21 @@ class MeView(APIView):
 
 
 class UserListView(generics.ListAPIView):
+    """Admins list their county's users. Any county user may pass ?assignable=1 to list the active coordinators
+    and administrators an escalation can be assigned to (needed to pick an assignee)."""
+
     serializer_class = UserSerializer
-    permission_classes = [IsCountyAdmin]
     filterset_fields = ["role", "status", "facility"]
     search_fields = ["full_name", "email"]
 
+    def _assignable(self):
+        return self.request.query_params.get("assignable") in ("1", "true")
+
+    def get_permissions(self):
+        return [IsCountyUser()] if self._assignable() else [IsCountyAdmin()]
+
     def get_queryset(self):
         qs = User.objects.select_related("county", "facility").order_by("full_name")
+        if self._assignable():
+            qs = qs.filter(role__in=ASSIGNABLE_ROLES, status=AccountStatus.ACTIVE)
         return scope_to_county(qs, self.request.user)

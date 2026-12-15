@@ -85,6 +85,17 @@ def immediate_attention(referrals, now):
     return alerts
 
 
+def coordination_settings(user):
+    """Administrative (not clinical) thresholds in force for the caller's county."""
+    from facilities.models import freshness_window
+    return {
+        "response_threshold_minutes": settings.REFERRAL_RESPONSE_THRESHOLD_MINUTES,
+        "critical_response_threshold_minutes": 2 * settings.REFERRAL_RESPONSE_THRESHOLD_MINUTES,
+        "readiness_freshness_hours": round(freshness_window(user.county).total_seconds() / 3600, 2),
+        "multiple_decline_threshold": settings.MULTI_DECLINE_THRESHOLD,
+    }
+
+
 def overview(user, days=30):
     now = timezone.now()
     refs = county_referrals(user)
@@ -123,7 +134,7 @@ def overview(user, days=30):
                 for d in sorted(series)]
 
     return {
-        "generated_at": now, "kpis": kpis,
+        "generated_at": now, "kpis": kpis, "settings": coordination_settings(user),
         "immediate_attention": immediate_attention(refs, now),
         "readiness": {"cells": readiness, "facilities_with_stale_or_unknown": stale_facilities,
                       "facilities_total": kpis["active_facilities"]},

@@ -3,7 +3,7 @@
 Web dashboard that county health teams use to oversee emergency maternal and newborn referrals, facility
 onboarding and verification, facility readiness, escalations and network performance. The Android app
 (the facility side) is developed separately. Both clients share the backend described in
-[`docs/BACKEND_CONTRACT.md`](docs/BACKEND_CONTRACT.md).
+[`docs/api-contract.md`](../docs/api-contract.md) (the older `docs/BACKEND_CONTRACT.md` is superseded).
 
 > **Prototype.** All data in demo mode is synthetic. This system requires clinical, privacy, security and
 > regulatory validation before it is used with real patient data. It does not make clinical decisions:
@@ -127,3 +127,21 @@ Design rules the code follows:
   only by the system administrator, and every change is audited.
 - **AI content is labelled** as AI-generated, for information only, and requiring clinical judgement.
   The dashboard never calls an AI provider directly.
+
+## Connecting to the Django API
+
+```bash
+# backend (from /backend)
+python manage.py migrate && python manage.py load_seed_data && python manage.py runserver
+
+# dashboard (from /dashboard)
+cp .env.example .env.local      # VITE_DATA_MODE=http, VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1
+npm run dev
+```
+
+Sign in with a seeded county account, e.g. `admin@tibaready.demo` / `TibaReady2026!` (synthetic). Facility accounts are refused by the dashboard.
+
+- `src/api/http/httpClient.ts` — JWT login, refresh and `Authorization: Bearer` on every request (tokens in `sessionStorage`).
+- `src/api/http/maps.ts` — thin adapters from Django snake_case/enums to dashboard types.
+- `src/api/http/httpApi.ts` — the `TibaApi` implementation. Unsupported operations reject with a clear 501-style error.
+- Live smoke test (backend running and seeded): `node scripts/verify-http.mjs`.

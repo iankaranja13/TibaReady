@@ -51,3 +51,22 @@ Base URL: `/api/v1/` | Auth Header: `Authorization: Bearer <access_token>`
 - [x] `GET /api/v1/analytics/` — Deterministic rates (keeping `ACCEPTED != COMPLETED`) & decline reason breakdown
 - [x] `GET /api/v1/notifications/` & `POST /api/v1/notifications/{id}/read/`
 - [x] `GET /api/v1/audit-logs/` — Read-only `AuditLog` feed
+
+---
+
+## Dashboard extensions (additive)
+
+Added for the React county dashboard; existing endpoints and field names are unchanged.
+
+- **Pagination:** every list accepts `?page_size=` (default 25, max 500).
+- `GET /facilities/?expand=full` — list rows use the full detail shape (contacts, capabilities, readiness cells with `updated_by_id`).
+- `GET /facilities/readiness/history/` — county roles; filters `facility`, `resource`, `from`; newest first.
+- `GET /referrals/` rows now include `first_response_at`, `accepted_at`, `transferred_at`, `arrived_at`, `completed_at`, `required_resources`, `created_by`, `created_at`, `is_escalated`. Clinical fields stay hidden from county roles.
+- `GET /referrals/decisions/` — county roles; filters `referral`, `receiving_facility`; includes `responsible_user_name` and `readiness_snapshot`.
+- `GET /escalations/?referral=<uuid>` filter; escalation rows include `raised_by_role`.
+- `GET /audit-logs/?entity_id=` filter.
+- `GET /users/?assignable=1` — any county user; active coordinators and admins only. The plain list remains admin-only.
+- `GET /dashboard/overview/` includes a `settings` block (`response_threshold_minutes`, `critical_response_threshold_minutes`, `readiness_freshness_hours`, `multiple_decline_threshold`).
+- `ruptured_ectopic` is an accepted `emergency_category`.
+
+Not implemented by the API (the dashboard reports these as unsupported rather than faking them): saving or editing draft applications, application notes, referral-level coordination status, escalation "in progress", user invite/edit, county settings edit, `reverification_requested`.

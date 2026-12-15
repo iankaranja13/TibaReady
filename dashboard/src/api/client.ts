@@ -24,6 +24,15 @@ export interface FacilityDetail {
 
 export type ApplicationAction = 'start_review' | 'request_info' | 'approve' | 'reject' | 'note'
 
+/** Server-computed county overview (only provided by the live backend; demo mode derives it from the snapshot). */
+export interface Overview {
+  generatedAt: string
+  kpi: { active: number; awaiting: number; accepted: number; transit: number; escalated: number; facilities: number }
+  attention: { referralId: string; reason: string; severity: 'critical' | 'high' | 'attention' }[]
+}
+
+export interface CsvExportQuery { [key: string]: string | undefined }
+
 export interface InviteUserInput {
   fullName: string
   email: string
@@ -48,6 +57,11 @@ export interface TibaApi {
   subscribe(onChange: (topic: string) => void): () => void
 
   getSnapshot(): Promise<Snapshot>
+  /** Live backend only: KPIs and attention alerts as calculated by the server. */
+  getOverview?(): Promise<Overview>
+  /** Live backend only: download the server-generated (audited) CSV. Rejects with ApiError on failure. */
+  exportReferralsCsv?(q: CsvExportQuery): Promise<void>
+  exportAnalyticsCsv?(q: CsvExportQuery): Promise<void>
   getReferral(id: string): Promise<ReferralDetail>
   getFacility(id: string): Promise<FacilityDetail>
   listReadinessHistory(q: { facilityId?: string; resource?: ResourceKey; from?: string }): Promise<ReadinessRecord[]>

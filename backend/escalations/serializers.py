@@ -22,6 +22,7 @@ class EscalationSerializer(serializers.ModelSerializer):
     emergency_category = serializers.CharField(source="referral.emergency_category", read_only=True)
     referring_facility_name = serializers.CharField(source="referral.referring_facility.name", read_only=True)
     coordinator_name = serializers.CharField(source="assigned_coordinator.full_name", read_only=True)
+    raised_by_role = serializers.CharField(source="raised_by.role", read_only=True, default=None)
     previously_contacted_facilities = serializers.SerializerMethodField()
     notes = CoordinationNoteSerializer(many=True, read_only=True)
 
@@ -29,7 +30,7 @@ class EscalationSerializer(serializers.ModelSerializer):
         model = Escalation
         fields = [
             "id", "referral", "referral_reference", "emergency_category", "referring_facility_name",
-            "previously_contacted_facilities", "reason", "reason_notes", "raised_by", "assigned_coordinator",
+            "previously_contacted_facilities", "reason", "reason_notes", "raised_by", "raised_by_role", "assigned_coordinator",
             "coordinator_name", "status", "resolution", "resolution_notes", "resolved_at", "created_at", "notes",
         ]
         read_only_fields = fields

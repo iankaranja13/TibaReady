@@ -1,4 +1,5 @@
 import django_filters
+from django.db.models import Exists, Min, OuterRef, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.exceptions import PermissionDenied
@@ -11,10 +12,12 @@ from core.permissions import COUNTY_ROLES, FACILITY_STAFF_ROLES, IsFacilityStaff
 
 from . import ai, services
 from .matching import find_eligible_facilities, parse_capabilities
-from .models import Referral
+from escalations.models import Escalation
+
+from .models import Referral, ReferralDecision
 from .serializers import (
-    DecisionInputSerializer, DraftAIInputSerializer, ReferralCreateSerializer, ReferralDetailSerializer,
-    ReferralListSerializer, RerouteInputSerializer, StatusInputSerializer,
+    DecisionInputSerializer, DraftAIInputSerializer, ReferralBoardSerializer, ReferralCreateSerializer,
+    ReferralDecisionSerializer, ReferralDetailSerializer, RerouteInputSerializer, StatusInputSerializer,
 )
 
 IsStaffOrCounty = roles_permission(*(FACILITY_STAFF_ROLES | COUNTY_ROLES))
@@ -38,15 +41,25 @@ class ReferralListCreateView(generics.ListCreateAPIView):
     filterset_class = ReferralFilter
     search_fields = ["reference", "patient_reference", "referring_facility__name", "receiving_facility__name"]
     ordering_fields = ["submitted_at", "updated_at", "status"]
+    ordering = ["-submitted_at"]
 
     def get_permissions(self):
         return [IsFacilityStaff()] if self.request.method == "POST" else super().get_permissions()
 
     def get_queryset(self):
-        return services.visible_referrals(self.request.user)
+        qs = services.visible_referrals(self.request.user)
+        if self.request.method != "GET":
+            return qs
+        ev = lambda t: Min("events__created_at", filter=Q(events__event_type=t))  # noqa: E731
+        return qs.annotate(
+            first_response_at=Min("decisions__created_at"), accepted_at=ev("accepted"),
+            transferred_at=ev("transferred"), arrived_at=ev("arrived"), completed_at=ev("completed"),
+            has_open_escalation=Exists(Escalation.objects.filter(
+                referral=OuterRef("pk"), status__in=["open", "assigned", "under_coordination"])),
+        )
 
     def get_serializer_class(self):
-        return ReferralCreateSerializer if self.request.method == "POST" else ReferralListSerializer
+        return ReferralCreateSerializer if self.request.method == "POST" else ReferralBoardSerializer
 
     CSV_HEADER = ["referral_id", "patient_reference", "emergency_category", "referring_facility",
                   "receiving_facility", "status", "created_at", "updated_at"]
@@ -107,6 +120,19 @@ class ReferralStatusView(ReferralActionView):
 
 class ReferralRerouteView(ReferralActionView):
     serializer_class = RerouteInputSerializer
+
+
+class DecisionListView(generics.ListAPIView):
+    """Accept/decline decisions across the county's referrals (county roles; no clinical content)."""
+
+    serializer_class = ReferralDecisionSerializer
+    permission_classes = [roles_permission(*COUNTY_ROLES)]
+    filterset_fields = ["referral", "receiving_facility"]
+
+    def get_queryset(self):
+        return ReferralDecision.objects.filter(
+            referral__in=services.visible_referrals(self.request.user)
+        ).select_related("receiving_facility").order_by("-created_at")
 
 
 class MatchView(APIView):

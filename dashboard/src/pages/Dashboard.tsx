@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Activity, AlertTriangle, Ambulance, Building2, CheckCircle2, Clock, Gauge, ShieldAlert, Table2 } from 'lucide-react'
 import { useSession } from '@/app/auth'
-import { useSnapshot } from '@/app/data'
+import { useOverview, useSnapshot } from '@/app/data'
 import { useLookups } from '@/app/lookups'
 import { ReferralStatusBadge, SeverityBadge } from '@/components/domain'
 import { Button, Card, Empty, ErrorState, Loading, PageHeader, Stat, Table } from '@/components/ui'
@@ -56,6 +56,7 @@ export function DashboardPage() {
   const r = useDateRange('30')
   const [showTable, setShowTable] = useState(false)
 
+  const overview = useOverview()
   const d = snap.data
   const now = d ? new Date(d.serverTime).getTime() : Date.now()
   const computed = useMemo(() => {
@@ -86,7 +87,9 @@ export function DashboardPage() {
 
   if (snap.isLoading) return <Loading />
   if (snap.error || !d || !computed) return <ErrorState error={snap.error} retry={() => snap.refetch()} />
-  const { kpi, attention, ready, recent } = computed
+  const { attention, ready, recent } = computed
+  // Live backend: KPIs are calculated server-side; otherwise (demo, or overview unavailable) from the snapshot.
+  const kpi = overview.data?.kpi ?? computed.kpi
 
   return (
     <>

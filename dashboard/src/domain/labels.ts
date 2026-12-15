@@ -70,6 +70,7 @@ export const CATEGORY_LABEL: Record<EmergencyCategory, string> = {
   maternal_sepsis: 'Maternal sepsis',
   ruptured_ectopic: 'Ruptured ectopic pregnancy',
   neonatal_emergency: 'Neonatal emergency',
+  other: 'Other maternal emergency',
 }
 export const CATEGORIES = Object.keys(CATEGORY_LABEL) as EmergencyCategory[]
 
@@ -196,4 +197,5 @@ export const CATEGORY_PROTOCOL: Record<EmergencyCategory, { capabilities: Capabi
   maternal_sepsis: { capabilities: ['cemonc', 'laboratory'], resources: ['obstetric_staff', 'maternity_beds'] },
   ruptured_ectopic: { capabilities: ['operating_theatre', 'anaesthesia', 'blood_transfusion'], resources: ['theatre', 'anaesthesia', 'blood'] },
   neonatal_emergency: { capabilities: ['neonatal_care'], resources: ['neonatal_support'] },
+  other: { capabilities: [], resources: [] },
 }

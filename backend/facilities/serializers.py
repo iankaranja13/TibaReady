@@ -242,7 +242,9 @@ class ReadinessUpdateSerializer(serializers.Serializer):
 
 
 class FacilityReadinessHistorySerializer(serializers.ModelSerializer):
+    updated_by_name = serializers.CharField(source="updated_by.full_name", read_only=True)
+
     class Meta:
         model = FacilityReadinessHistory
-        fields = ["id", "facility", "resource", "status", "updated_by", "recorded_at"]
+        fields = ["id", "facility", "resource", "status", "updated_by", "updated_by_name", "recorded_at"]
         read_only_fields = fields

@@ -19,6 +19,7 @@ export const qk = {
 const live = { refetchInterval: config.pollIntervalMs, refetchIntervalInBackground: false }
 
 export const useSnapshot = () => useQuery({ queryKey: qk.snapshot, queryFn: api.getSnapshot, ...live })
+export const useOverview = () => useQuery({ queryKey: ['overview'], queryFn: () => api.getOverview!(), enabled: !!api.getOverview, ...live })
 export const useReferral = (id: string) => useQuery({ queryKey: qk.referral(id), queryFn: () => api.getReferral(id), enabled: !!id, ...live })
 export const useFacilityDetail = (id: string) => useQuery({ queryKey: qk.facility(id), queryFn: () => api.getFacility(id) })
 export const useApplications = () => useQuery({ queryKey: qk.applications, queryFn: api.listApplications, ...live })

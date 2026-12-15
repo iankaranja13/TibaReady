@@ -8,6 +8,8 @@ import { CAPABILITIES, CAPABILITY_LABEL, CATEGORIES, CATEGORY_LABEL, DECLINE_REA
 import type { DeclineReason } from '@/api/types'
 import { dailyActivity, effectiveReadiness, localDay, median, performanceMetrics } from '@/domain/rules'
 import { ChartTooltip, Legend, SERIES, SINGLE, axisProps, gridProps } from '@/lib/charts'
+import { api } from '@/api'
+import { useToast } from '@/components/Toast'
 import { downloadCsv, fmtDate, fmtDuration, fmtPct } from '@/lib/format'
 import { DateRangePicker, useDateRange } from './Dashboard'
 
@@ -21,6 +23,7 @@ export function AnalyticsPage() {
   const [sub, setSub] = useState('')
   const [fac, setFac] = useState('')
   const [tables, setTables] = useState(false)
+  const toast = useToast()
   const d = snap.data
 
   const a = useMemo(() => {
@@ -64,6 +67,12 @@ export function AnalyticsPage() {
   const scope = `${s.county.name} County · ${fmtDate(r.from.toISOString())} – ${fmtDate(r.to.toISOString())}${sub ? ` · ${sub}` : ''}${fac ? ` · ${d.facilities.find(f => f.id === fac)?.name}` : ''}`
 
   const exportCsv = () => {
+    if (api.exportAnalyticsCsv) {
+      // Live backend: server-generated, audited export for the same range and filters.
+      api.exportAnalyticsCsv({ from: localDay(r.from.toISOString()), to: localDay(r.to.toISOString()), sub_county: sub || undefined, facility: fac || undefined })
+        .catch((e: Error) => toast.error(e.message))
+      return
+    }
     const rows: (string | number | null)[][] = [['TibaReady county referral report'], ['Scope', scope], ['Generated', new Date().toISOString()], [],
       ['Metric', 'Value', 'Definition'],
       ['Total referrals', p.total, 'Referrals submitted in range'],

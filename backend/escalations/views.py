@@ -1,5 +1,6 @@
 from datetime import datetime, time
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.dateparse import parse_date
@@ -36,7 +37,14 @@ class EscalationListView(generics.ListAPIView):
     def get_queryset(self):
         qs = escalation_queryset(self.request.user)
         s = self.request.query_params.get("status")
-        return qs.filter(status=s.lower()) if s else qs
+        qs = qs.filter(status=s.lower()) if s else qs
+        referral = self.request.query_params.get("referral")
+        if referral:
+            try:
+                qs = qs.filter(referral_id=referral)
+            except (ValueError, DjangoValidationError):
+                return qs.none()
+        return qs
 
 
 class EscalationActionView(APIView):
