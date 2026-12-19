@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		7B000000000000000000001E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7B000000000000000000000C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7B000000000000000000000A;
+			remoteInfo = TibaReady;
+		};
+		7B0000000000000000000001 /* TibaReady.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TibaReady.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B0000000000000000000002 /* TibaReadyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TibaReadyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B0000000000000000000003 /* TibaReady */ = {isa = PBXFileSystemSynchronizedRootGroup; path = TibaReady; sourceTree = "<group>"; };
+		7B0000000000000000000004 /* TibaReadyTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = TibaReadyTests; sourceTree = "<group>"; };
+		7B0000000000000000000015 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B0000000000000000000018 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B0000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				7B0000000000000000000003 /* TibaReady */,
+				7B0000000000000000000004 /* TibaReadyTests */,
+				7B0000000000000000000008 /* TibaReadyUITests */,
+				7B0000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7B0000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7B0000000000000000000001 /* TibaReady.app */,
+				7B0000000000000000000002 /* TibaReadyTests.xctest */,
+				7B0000000000000000000007 /* TibaReadyUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7B000000000000000000000A /* TibaReady */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B000000000000000000002F;
+			buildPhases = (
+				7B0000000000000000000014,
+				7B0000000000000000000015,
+				7B0000000000000000000016,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7B0000000000000000000003 /* TibaReady */,
+			);
+			name = TibaReady;
+			productName = TibaReady;
+			productReference = 7B0000000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		7B000000000000000000000B /* TibaReadyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B0000000000000000000030;
+			buildPhases = (
+				7B0000000000000000000017,
+				7B0000000000000000000018,
+				7B0000000000000000000019,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B000000000000000000001F,
+			);
+			fileSystemSynchronizedGroups = (
+				7B0000000000000000000004 /* TibaReadyTests */,
+			);
+			name = TibaReadyTests;
+			productName = TibaReadyTests;
+			productReference = 7B0000000000000000000002;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7B000000000000000000000C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7B000000000000000000000A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					7B000000000000000000000B = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 7B000000000000000000000A;
+					};
+					7B000000000000000000000D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 7B000000000000000000000A;
+					};
+				};
+			};
+			buildConfigurationList = 7B000000000000000000002E;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7B0000000000000000000005;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7B0000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7B000000000000000000000A /* TibaReady */,
+				7B000000000000000000000B /* TibaReadyTests */,
+				7B000000000000000000000D /* TibaReadyUITests */,
+			);
+		};
+		7B0000000000000000000016 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B0000000000000000000019 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B0000000000000000000014 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B0000000000000000000017 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B000000000000000000001F = {
+			isa = PBXTargetDependency;
+			target = 7B000000000000000000000A /* TibaReady */;
+			targetProxy = 7B000000000000000000001E;
+		};
+		7B0000000000000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7B0000000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7B000000000000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TibaReady;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "TibaReady uses the camera to photograph a written referral note and fill in the form. The photo is read on this phone and is not stored.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "TibaReady listens while you describe a referral aloud, so the form can be filled in for you.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "TibaReady turns what you say into text to fill in the referral form.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7B000000000000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TibaReady;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "TibaReady uses the camera to photograph a written referral note and fill in the form. The photo is read on this phone and is not stored.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "TibaReady listens while you describe a referral aloud, so the form can be filled in for you.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "TibaReady turns what you say into text to fill in the referral form.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7B000000000000000000002C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TibaReady.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TibaReady";
+			};
+			name = Debug;
+		};
+		7B000000000000000000002D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TibaReady.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TibaReady";
+			};
+			name = Release;
+		};
+		7B000000000000000000002E /* Build configuration list for PBXProject "TibaReady" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B0000000000000000000028 /* Debug */,
+				7B0000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B000000000000000000002F /* Build configuration list for PBXNativeTarget "TibaReady" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B000000000000000000002A /* Debug */,
+				7B000000000000000000002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B0000000000000000000030 /* Build configuration list for PBXNativeTarget "TibaReadyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B000000000000000000002C /* Debug */,
+				7B000000000000000000002D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B0000000000000000000020 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7B000000000000000000000C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7B000000000000000000000A;
+			remoteInfo = TibaReady;
+		};
+		7B0000000000000000000021 = {
+			isa = PBXTargetDependency;
+			target = 7B000000000000000000000A /* TibaReady */;
+			targetProxy = 7B0000000000000000000020;
+		};
+		7B0000000000000000000007 /* TibaReadyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TibaReadyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B0000000000000000000008 /* TibaReadyUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = TibaReadyUITests; sourceTree = "<group>"; };
+		7B000000000000000000001A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B000000000000000000001B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B000000000000000000001C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B000000000000000000000D /* TibaReadyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B0000000000000000000033;
+			buildPhases = (
+				7B000000000000000000001A,
+				7B000000000000000000001B,
+				7B000000000000000000001C,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B0000000000000000000021,
+			);
+			fileSystemSynchronizedGroups = (
+				7B0000000000000000000008 /* TibaReadyUITests */,
+			);
+			name = TibaReadyUITests;
+			productName = TibaReadyUITests;
+			productReference = 7B0000000000000000000007;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7B0000000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = TibaReady;
+			};
+			name = Debug;
+		};
+		7B0000000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCJ8345G2;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.myride.tibaready.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = TibaReady;
+			};
+			name = Release;
+		};
+		7B0000000000000000000033 /* Build configuration list for PBXNativeTarget "TibaReadyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B0000000000000000000031 /* Debug */,
+				7B0000000000000000000032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 7B000000000000000000000C /* Project object */;
+}

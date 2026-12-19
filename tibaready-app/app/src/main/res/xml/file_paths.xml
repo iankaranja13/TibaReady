@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one file the camera app is allowed to write: the photo of a written note, in the app's
+     private cache. It is deleted as soon as it has been read. -->
+<paths>
+    <cache-path
+        name="capture"
+        path="capture/" />
+</paths>

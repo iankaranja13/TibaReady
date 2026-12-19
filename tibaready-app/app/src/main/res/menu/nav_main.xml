@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity hides the items that do not apply to the signed-in user's facility. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_add"
+        android:title="@string/nav_new" />
+    <item
+        android:id="@+id/nav_referrals"
+        android:icon="@drawable/ic_assignment"
+        android:title="@string/nav_referrals" />
+    <item
+        android:id="@+id/nav_facilities"
+        android:icon="@drawable/ic_local_hospital"
+        android:title="@string/nav_facilities" />
+    <item
+        android:id="@+id/nav_readiness"
+        android:icon="@drawable/ic_tune"
+        android:title="@string/nav_readiness" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,24 @@
+# Gradle / Android Studio
+.gradle/
+build/
+/captures
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+.kotlin/
+.DS_Store
+
+# Machine-specific config and secrets: SDK path and backend address
+local.properties
+
+# Signing material
+*.jks
+*.keystore
+keystore.properties
+
+# Built APKs
+dist/
+
+# Stray folder created by a tool, holds local settings
+/~/

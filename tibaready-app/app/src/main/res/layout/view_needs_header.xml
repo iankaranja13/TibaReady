@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/Widget.TibaReady.SectionLabel"
+        android:layout_marginBottom="2dp"
+        android:text="@string/needs_section" />
+
+    <TextView
+        android:id="@+id/needs_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        tools:text="Suggested for postpartum haemorrhage. Adjust to fit your patient." />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/needs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/allow_limited"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:minHeight="48dp"
+        android:text="@string/needs_allow_limited"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <TextView
+        style="@style/Widget.TibaReady.SectionLabel"
+        android:layout_marginBottom="2dp"
+        android:text="@string/facilities_section" />
+
+    <TextView
+        android:id="@+id/match_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        tools:text="2 facilities are eligible for this patient." />
+
+    <TextView
+        android:id="@+id/facility_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/error_choose_facility"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorError"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/state"
+        layout="@layout/view_state"
+        android:layout_width="match_parent"
+        android:layout_height="240dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/escalate"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/facilities_escalate_instead"
+        android:visibility="gone"
+        app:icon="@drawable/ic_warning" />
+</LinearLayout>

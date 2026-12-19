@@ -1,0 +1,82 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+// The backend address is read from local.properties (never committed) or from an
+// environment variable in CI:
+//     api.baseUrl=https://your-host/api/v1/        (or TIBAREADY_API_BASE_URL)
+// When none is configured the app runs in demo mode against in-memory sample data.
+// There is no Claude API key here or anywhere in the app: AI note structuring runs
+// on the backend, which holds that key.
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def backendConfig = { String propertyName, String envName ->
+    def value = localProps.getProperty(propertyName) ?: System.getenv(envName) ?: ''
+    return value.trim().replace('\\', '\\\\').replace('"', '\\"')
+}
+
+android {
+    namespace 'com.tibaready.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.tibaready.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+
+        buildConfigField 'String', 'API_BASE_URL', "\"${backendConfig('api.baseUrl', 'TIBAREADY_API_BASE_URL')}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // java.time on API 24-25.
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring libs.desugar.jdk.libs
+
+    implementation libs.androidx.activity
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.core
+    implementation libs.androidx.fragment
+    implementation libs.androidx.lifecycle.livedata
+    implementation libs.androidx.lifecycle.viewmodel
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.splashscreen
+    implementation libs.androidx.swiperefreshlayout
+    implementation libs.material
+
+    implementation libs.retrofit
+    implementation libs.retrofit.gson
+    implementation libs.okhttp
+    implementation libs.okhttp.logging
+
+    testImplementation libs.junit
+    testImplementation libs.okhttp.mockwebserver
+}
